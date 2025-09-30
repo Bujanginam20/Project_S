@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Happy 16th Birthday Sarahhhaahahah!</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Playfair+Display:wght@300;400;600&display=swap");
+
+      :root {
+        --primary-color: #f8b8d0;
+        --secondary-color: #ffc0cb;
+        --accent-color: #fff0f5;
+        --dark-color: #6b4226;
+        --light-color: #fde6f0;
+        --gold-accent: #ffd700;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body,
+      html {
+        min-height: 100%;
+        background: linear-gradient(
+          135deg,
+          var(--light-color) 0%,
+          var(--accent-color) 100%
+        );
+        font-family: "Fredoka", sans-serif;
+        color: var(--dark-color);
+        line-height: 1.7;
+        font-size: 1rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 1rem;
+        overflow-x: hidden;
+      }
+
+      canvas#fireworks,
+      canvas#confetti {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      canvas#fireworks {
+        z-index: 1;
+      }
+      canvas#confetti {
+        z-index: 2;
+      }
+
+      /* ====== HEADER TITLE ====== */
+      .main-title {
+        text-align: center;
+        margin: 1rem 0;
+        z-index: 10;
+        position: relative;
+      }
+      .main-title h1 {
+        font-family: "Pacifico", cursive;
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+      .main-title p {
+        font-size: 1.2rem;
+        color: var(--dark-color);
+        margin-top: 0.5rem;
+        animation: fadeIn 2.5s ease-in-out;
+      }
+
+      /* ====== CAKE ====== */
+      .cake {
+        position: relative;
+        width: 180px;
+        height: 230px;
+        margin: 1.5rem auto;
+        z-index: 5;
+        animation: riseUp 2.5s ease forwards;
+      }
+      .layer {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 12px;
+      }
+      .layer1 {
+        bottom: 0;
+        width: 180px;
+        height: 65px;
+        background: #d38b3d;
+      }
+      .layer2 {
+        bottom: 65px;
+        width: 140px;
+        height: 55px;
+        background: #f9d27d;
+      }
+      .layer3 {
+        bottom: 120px;
+        width: 110px;
+        height: 45px;
+        background: #ff9eb5;
+      }
+      .candle {
+        position: absolute;
+        bottom: 165px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 14px;
+        height: 40px;
+        background: #fff;
+        border-radius: 4px;
+        animation: candleShake 0.3s infinite alternate;
+      }
+      .flame {
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        width: 16px;
+        height: 16px;
+        background: radial-gradient(circle at 30% 30%, #fffacd, #ffae00);
+        border-radius: 50%;
+        transform: translateX(-50%);
+        animation: flicker 0.2s infinite alternate;
+      }
+
+      @keyframes riseUp {
+        from {
+          transform: translateY(120px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes candleShake {
+        from {
+          transform: translateX(-50%) rotate(-2deg);
+        }
+        to {
+          transform: translateX(-50%) rotate(2deg);
+        }
+      }
+
+      @keyframes flicker {
+        from {
+          transform: translateX(-50%) scaleY(0.9);
+          opacity: 0.8;
+        }
+        to {
+          transform: translateX(-50%) scaleY(1.1);
+          opacity: 1;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* ====== CONTAINER UTAMA ====== */
+      .container {
+        max-width: 600px;
+        width: 100%;
+        padding: 2rem;
+        text-align: center;
+        position: relative;
+        z-index: 10;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 25px;
+        box-shadow: 0 10px 30px rgba(248, 184, 208, 0.2);
+        margin-top: 1rem;
+      }
+      .container p {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+          "Lucida Sans", Arial, sans-serif;
+      }
+
+      /* ====== BUTTON ====== */
+      .btn {
+        padding: 0.9rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        background: linear-gradient(
+          135deg,
+          var(--primary-color),
+          var(--secondary-color)
+        );
+        color: white;
+        box-shadow: 0 4px 12px rgba(255, 182, 193, 0.5);
+        transition: 0.3s;
+        user-select: none;
+      }
+      .btn:hover {
+        transform: scale(1.05);
+      }
+
+      /* Hidden message */
+      .hidden-message {
+        display: none;
+        margin-top: 1rem;
+        padding: 1.5rem;
+        background: rgba(255, 240, 245, 0.7);
+        border-radius: 20px;
+        border-left: 6px solid var(--primary-color);
+        animation: fadeIn 0.8s ease;
+        font-size: 1rem;
+        font-family: quicksand;
+      }
+
+      /* ====== MUSIC BUTTON ====== */
+      .music-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--primary-color);
+        border-radius: 50%;
+        width: 55px;
+        height: 55px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.4rem;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(255, 182, 193, 0.5);
+        z-index: 30;
+        transition: 0.3s;
+        animation: pulse 2s infinite;
+      }
+      .music-btn:hover {
+        transform: scale(1.1);
+        background: var(--secondary-color);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.15);
+        }
+      }
+
+      /* ====== RESPONSIVE FIX DENGAN SCALE ====== */
+      @media (max-width: 600px) {
+        .main-title h1 {
+          font-size: 2rem;
+        }
+        .main-title p {
+          font-size: 1rem;
+        }
+        .cake {
+          transform: scale(0.8);
+          transform-origin: center bottom; /* mengecil dari bawah agar proporsional */
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="fireworks"></canvas>
+    <canvas id="confetti"></canvas>
+
+    <!-- Judul utama -->
+    <div class="main-title">
+      <h1>Happy 16th Birthday Sarah!</h1>
+      <p>To Sarah Aulia, wishing you an amazing sweet sixteen yeayyyayyay‼</p>
+    </div>
+
+    <!-- Kue ulang tahun -->
+    <div class="cake">
+      <div class="layer layer1"></div>
+      <div class="layer layer2"></div>
+      <div class="layer layer3"></div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <!-- Container ucapan & hidden message -->
+    <div class="container">
+      <p>
+        Happpyyyaayyy b'dayyyy por yuuuuu Sarahhhahahah yhuuuuuuuuu. you've done
+        a graat job holding onto yourself through all these difficult time.
+        proud of you.
+      </p>
+      <button class="btn" id="showMore">Click for more wishes</button>
+      <div class="hidden-message" id="hiddenMessage">
+        <p>
+          it's a special day so i make a wish that yu bukan cuma sehat dan
+          tenang badannya tapi juga pikirannya. u're doing it so well, and if u
+          aren't, u're doing the best. that's the was really matters.
+        </p>
+        <p>
+          Hope al your wishes came true, Kita usahakan kuliah di luar negeri
+          itu.. 🎶 semangat ngejar mimpi kuliah di luar negeri itu. you'll
+          someday be the person yo wanna be, i'm sure of it. nyehhh
+        </p>
+      </div>
+    </div>
+
+    <!-- Tombol Musik -->
+    <div class="music-btn" id="musicBtn">🎵</div>
+
+    <script>
+      // Hidden message
+      const showMoreBtn = document.getElementById("showMore");
+      const hiddenMessage = document.getElementById("hiddenMessage");
+
+      showMoreBtn.addEventListener("click", () => {
+        if (hiddenMessage.style.display === "block") {
+          hiddenMessage.style.display = "none";
+          showMoreBtn.textContent = "Click for more wishes";
+        } else {
+          hiddenMessage.style.display = "block";
+          showMoreBtn.textContent = "Hide wishes";
+        }
+      });
+
+      // MUSIC
+      const audio = new Audio("birthday_song.ogg");
+      audio.loop = true;
+      const musicBtn = document.getElementById("musicBtn");
+      let playing = false;
+
+      musicBtn.addEventListener("click", () => {
+        if (!playing) {
+          audio.play();
+          musicBtn.style.background = "#ffc0cb";
+          playing = true;
+        } else {
+          audio.pause();
+          musicBtn.style.background = "#f8b8d0";
+          playing = false;
+        }
+      });
+
+      // Fireworks
+      const canvas = document.getElementById("fireworks");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ["#f8b8d0", "#ffc0cb", "#fff0f5", "#ffd700"];
+      class Particle {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.vx = (Math.random() - 0.5) * 6;
+          this.vy = (Math.random() - 0.5) * 6;
+          this.color = color;
+          this.life = 100;
+        }
+        update() {
+          this.x += this.vx;
+          this.y += this.vy;
+          this.life--;
+        }
+        draw() {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+      let particles = [];
+      function createFirework(x, y) {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 50; i++) {
+          particles.push(new Particle(x, y, color));
+        }
+      }
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p, i) => {
+          p.update();
+          p.draw();
+          if (p.life <= 0) particles.splice(i, 1);
+        });
+        requestAnimationFrame(animate);
+      }
+      animate();
+      for (let i = 0; i < 6; i++) {
+        setTimeout(() => {
+          createFirework(
+            Math.random() * canvas.width,
+            Math.random() * canvas.height
+          );
+        }, i * 500);
+      }
+      window.addEventListener("resize", () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      });
+
+      // Confetti
+      const confettiCanvas = document.getElementById("confetti");
+      const cctx = confettiCanvas.getContext("2d");
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+
+      const confettiColors = ["#f8b8d0", "#ffc0cb", "#ffd700", "#fff"];
+      class Confetti {
+        constructor(x, y, color, size, speed) {
+          this.x = x;
+          this.y = y;
+          this.color = color;
+          this.size = size;
+          this.speed = speed;
+          this.angle = Math.random() * 2 * Math.PI;
+        }
+        update() {
+          this.y += this.speed;
+          this.x += Math.sin(this.angle);
+          if (this.y > confettiCanvas.height) {
+            this.y = -10;
+            this.x = Math.random() * confettiCanvas.width;
+          }
+        }
+        draw() {
+          cctx.fillStyle = this.color;
+          cctx.fillRect(this.x, this.y, this.size, this.size);
+        }
+      }
+      let confettis = [];
+      for (let i = 0; i < 100; i++) {
+        const x = Math.random() * confettiCanvas.width;
+        const y = Math.random() * confettiCanvas.height;
+        const color =
+          confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        const size = Math.random() * 6 + 4;
+        const speed = Math.random() * 2 + 1;
+        confettis.push(new Confetti(x, y, color, size, speed));
+      }
+      function confettiAnimate() {
+        cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+        confettis.forEach((c) => {
+          c.update();
+          c.draw();
+        });
+        requestAnimationFrame(confettiAnimate);
+      }
+      confettiAnimate();
+
+      window.addEventListener("resize", () => {
+        confettiCanvas.width = window.innerWidth;
+        confettiCanvas.height = window.innerHeight;
+      });
+    </script>
+  </body>
+</html>
